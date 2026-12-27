@@ -1,0 +1,810 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sec-void: #0f0b1c;
+  --color-sec-deep: #17122b;
+  --color-sec-violet: #6c47ff;
+  --color-sec-violet-hover: #5b37ee;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #140e28;
+  }
+}
+
+/* Unified flowing PBR subsurface iridescent clouds (no quadrant seams) */
+@keyframes auroraDriftA {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1.04) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.1) rotate(6deg);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.06) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.12) rotate(-5deg);
+  }
+}
+
+.pbr-aurora-primary {
+  background:
+    radial-gradient(ellipse 48% 42% at 28% 34%, rgba(114, 72, 255, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 44% at 72% 66%, rgba(88, 62, 214, 0.24) 0%, transparent 74%),
+    radial-gradient(ellipse 44% 38% at 52% 48%, rgba(56, 130, 224, 0.14) 0%, transparent 70%);
+  animation: auroraDriftA 22s ease-in-out infinite;
+}
+
+.pbr-aurora-secondary {
+  background:
+    radial-gradient(ellipse 44% 38% at 74% 26%, rgba(146, 86, 255, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 24% 72%, rgba(64, 108, 228, 0.18) 0%, transparent 74%),
+    radial-gradient(ellipse 52% 46% at 50% 50%, rgba(108, 71, 255, 0.12) 0%, transparent 72%);
+  animation: auroraDriftB 28s ease-in-out infinite;
+}
+
+@keyframes sheenSweep {
+  0%,
+  100% {
+    transform: translate3d(-8%, -4%, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) rotate(-14deg);
+  }
+}
+
+.pbr-sheen-sweep {
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(130, 108, 255, 0.08) 44%,
+    rgba(182, 166, 255, 0.11) 50%,
+    rgba(56, 132, 232, 0.07) 57%,
+    transparent 76%
+  );
+  animation: sheenSweep 26s ease-in-out infinite;
+}
+
+/* Sculpted 45°-mitered concave cross-trough ramps (zero overlapping corners, zero bright neon rails) */
+.concave-ramp-to-bottom {
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 2, 10, 0) 0%,
+    rgba(8, 5, 22, 0.18) 30%,
+    rgba(5, 3, 14, 0.48) 60%,
+    rgba(4, 2, 10, 0.82) 84%,
+    rgba(4, 2, 10, 0.98) 100%
+  );
+}
+
+.concave-ramp-to-top {
+  background: linear-gradient(
+    to top,
+    rgba(4, 2, 10, 0) 0%,
+    rgba(8, 5, 22, 0.18) 30%,
+    rgba(5, 3, 14, 0.48) 60%,
+    rgba(4, 2, 10, 0.82) 84%,
+    rgba(4, 2, 10, 0.98) 100%
+  );
+}
+
+.concave-ramp-to-right {
+  background: linear-gradient(
+    to right,
+    rgba(4, 2, 10, 0) 0%,
+    rgba(8, 5, 22, 0.18) 30%,
+    rgba(5, 3, 14, 0.48) 60%,
+    rgba(4, 2, 10, 0.82) 84%,
+    rgba(4, 2, 10, 0.98) 100%
+  );
+}
+
+.concave-ramp-to-left {
+  background: linear-gradient(
+    to left,
+    rgba(4, 2, 10, 0) 0%,
+    rgba(8, 5, 22, 0.18) 30%,
+    rgba(5, 3, 14, 0.48) 60%,
+    rgba(4, 2, 10, 0.82) 84%,
+    rgba(4, 2, 10, 0.98) 100%
+  );
+}
+
+/* Barely perceptible single-side Fresnel micro-reflection along upward-facing seam lip only */
+.concave-micro-lip-top {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(190, 175, 255, 0.065) 45%,
+    rgba(190, 175, 255, 0.04) 85%,
+    transparent 100%
+  );
+}
+
+/* Physical 3D carved shaft jambs (откосы, 11px thick) for all 4 Q2 recessed apertures */
+.aperture-shaft {
+  background: #0d0820;
+  /* Subtle recessed outer edge lip: shadow on top-left carve crest, catch-light on bottom-right lip */
+  box-shadow:
+    -1px -1px 0 rgba(5, 2, 14, 0.85),
+    1px 1px 0 rgba(168, 142, 255, 0.24),
+    0 12px 26px rgba(4, 2, 12, 0.26);
+}
+
+/* Top inner wall (deep own shadow sloping downward into the cavity) */
+.aperture-wall-top {
+  clip-path: polygon(0% 0%, 100% 0%, calc(100% - 22px) 22px, 22px 22px);
+  background: linear-gradient(
+    to bottom,
+    #070412 0%,
+    #090518 46%,
+    #0d0822 100%
+  );
+}
+
+/* Left inner wall (deep shadow sloping right into the cavity) */
+.aperture-wall-left {
+  clip-path: polygon(0% 0%, 22px 22px, 22px calc(100% - 22px), 0% 100%);
+  background: linear-gradient(
+    to right,
+    #080415 0%,
+    #0b061d 52%,
+    #110b29 100%
+  );
+}
+
+/* Bottom inner wall (catches strong violet-lilac reflex from the top-left key light!) */
+.aperture-wall-bottom {
+  clip-path: polygon(22px calc(100% - 22px), calc(100% - 22px) calc(100% - 22px), 100% 100%, 0% 100%);
+  background: linear-gradient(
+    to top,
+    #48358e 0%,
+    #362572 36%,
+    #21154a 76%,
+    #100a26 100%
+  );
+}
+
+/* Right inner wall (catches clear violet-lilac directional reflex from top-left light!) */
+.aperture-wall-right {
+  clip-path: polygon(calc(100% - 22px) 22px, 100% 0%, 100% 100%, calc(100% - 22px) calc(100% - 22px));
+  background: linear-gradient(
+    to left,
+    #3f2e82 0%,
+    #2e2064 38%,
+    #1c1240 76%,
+    #0e0922 100%
+  );
+}
+
+/* Razor-crisp directional outer lip highlight matching the light direction */
+.aperture-lip-bevel {
+  box-shadow:
+    inset 1px 1px 1px rgba(4, 2, 12, 0.9),
+    inset -1px -1px 1.5px rgba(192, 172, 255, 0.42),
+    inset 0 -2px 4px rgba(138, 110, 245, 0.25),
+    inset -2px 0 4px rgba(126, 98, 232, 0.2);
+}
+
+/* Smooth compositor-only animations inside recessed apertures */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.6;
+  }
+  82% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(240%);
+    opacity: 0;
+  }
+}
+
+@keyframes reelPanSlow {
+  0%,
+  100% {
+    transform: translateY(0%) scale(1);
+  }
+  50% {
+    transform: translateY(-8%) scale(1.02);
+  }
+}
+
+@keyframes shimmerLine {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stampReveal {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  70%,
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes cursorDrift {
+  0% {
+    transform: translate(65%, 175%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(175%, 200%);
+  }
+  80% {
+    transform: translate(110%, 280%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(65%, 175%);
+    opacity: 0;
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0.18);
+  }
+  45% {
+    transform: scaleX(0.68);
+  }
+  80% {
+    transform: scaleX(0.94);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.anim-scan-sweep {
+  animation: scanSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.anim-reel-pan-slow {
+  animation: reelPanSlow 9.5s ease-in-out infinite;
+}
+
+.anim-shimmer-line {
+  transform-origin: left center;
+  animation: shimmerLine 3s ease-in-out infinite;
+}
+
+.anim-stamp-reveal {
+  animation: stampReveal 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.anim-cursor-drift {
+  animation: cursorDrift 6.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-progress-fill {
+  transform-origin: left center;
+  animation: progressFill 5.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes strikeDraw {
+  0%,
+  12% {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  34%,
+  82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes approveBar {
+  0%,
+  26% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+  52%,
+  88% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+}
+
+@keyframes highlightWidth {
+  0%,
+  100% {
+    transform: scaleX(0.76);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.anim-strike-draw {
+  transform-origin: left center;
+  animation: strikeDraw 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-approve-bar {
+  transform-origin: left center;
+  animation: approveBar 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-highlight-width {
+  transform-origin: left center;
+  animation: highlightWidth 4.2s ease-in-out infinite;
+}
+
+.anim-node-pulse {
+  animation: nodePulse 2.8s ease-in-out infinite;
+}
+
+/* Video aperture stays vivid and clearly legible at all times */
+@keyframes apertureVideoBreath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.94;
+  }
+}
+
+/* Secondary apertures breathe gently without collapsing into empty black boxes */
+@keyframes apertureSoftBreath {
+  0%,
+  100% {
+    opacity: 0.98;
+  }
+  48% {
+    opacity: 0.64;
+  }
+  78% {
+    opacity: 0.98;
+  }
+}
+
+.anim-aperture-video {
+  animation: apertureVideoBreath 9s ease-in-out infinite;
+}
+.anim-aperture-b {
+  animation: apertureSoftBreath 10.5s ease-in-out 2.2s infinite;
+}
+.anim-aperture-c {
+  animation: apertureSoftBreath 11.2s ease-in-out 4.5s infinite;
+}
+.anim-aperture-d {
+  animation: apertureSoftBreath 10s ease-in-out 6.6s infinite;
+}
+
+/* Continuous silky 9-second iridescent shimmer RIGHT ACROSS the SECUDEX letters & shield */
+@keyframes iridescentReflectSlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.logo-iridescent-layer {
+  background-image: linear-gradient(
+    108deg,
+    rgba(244, 241, 255, 0.25) 0%,
+    rgba(56, 189, 248, 0.88) 18%,
+    rgba(99, 102, 241, 0.82) 34%,
+    rgba(192, 132, 252, 0.88) 50%,
+    rgba(255, 255, 255, 0.92) 64%,
+    rgba(94, 234, 212, 0.84) 79%,
+    rgba(244, 241, 255, 0.25) 100%
+  );
+  background-size: 280% 100%;
+  opacity: 0.85;
+  mix-blend-mode: normal;
+  /* Clip strictly past the shield (measured gap x=127..150 / 648px ≈ 21.4%) so only SECUDEX letters shimmer */
+  clip-path: inset(0 0 0 21.4%);
+  -webkit-mask-image: url('/assets/secudex-logo-alpha.png');
+  mask-image: url('/assets/secudex-logo-alpha.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: iridescentReflectSlow 9s ease-in-out infinite;
+}
+
+/* Synchronized 8-second zoomed PDF report presentation: quick crisp emerge -> pan -> dissolve */
+@keyframes pdfCycle8s {
+  0% {
+    opacity: 0.14;
+    transform: scale(0.97);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes pdfScroll8s {
+  0%,
+  12% {
+    transform: translateY(0%);
+  }
+  70%,
+  86% {
+    transform: translateY(-49%);
+  }
+  100% {
+    transform: translateY(-54%);
+  }
+}
+
+@keyframes pdfSpotlight8s {
+  0% {
+    background: linear-gradient(125deg, transparent 0%, rgba(255, 255, 255, 0) 40%, transparent 100%);
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  74% {
+    transform: translateY(100%);
+    opacity: 0.85;
+  }
+  90%,
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes pdfHighlightPulse {
+  0%,
+  16%,
+  100% {
+    background-color: transparent;
+  }
+  28%,
+  66% {
+    background-color: rgba(108, 71, 255, 0.16);
+  }
+}
+
+@keyframes pdfUnderlineDraw {
+  0%,
+  18% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  32%,
+  72% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pdfStampPop {
+  0%,
+  26% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-8deg);
+  }
+  36%,
+  78% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95) rotate(-3deg);
+  }
+}
+
+.pdf-cycle-8s {
+  animation: pdfCycle8s 8s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.pdf-scroll-8s {
+  animation: pdfScroll8s 8s cubic-bezier(0.42, 0, 0.35, 1) infinite;
+}
+
+.pdf-spotlight-8s {
+  background: linear-gradient(
+    130deg,
+    transparent 24%,
+    rgba(56, 189, 248, 0.16) 44%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(167, 139, 250, 0.18) 58%,
+    transparent 76%
+  );
+  animation: pdfSpotlight8s 8s ease-in-out infinite;
+}
+
+.pdf-highlight-clause-a {
+  animation: pdfHighlightPulse 8s ease-in-out 0s infinite;
+}
+.pdf-highlight-clause-b {
+  animation: pdfHighlightPulse 8s ease-in-out 0.9s infinite;
+}
+.pdf-highlight-clause-c {
+  animation: pdfHighlightPulse 8s ease-in-out 1.7s infinite;
+}
+
+.pdf-underline-a {
+  transform-origin: left center;
+  animation: pdfUnderlineDraw 8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s infinite;
+}
+.pdf-underline-b {
+  transform-origin: left center;
+  animation: pdfUnderlineDraw 8s cubic-bezier(0.16, 1, 0.3, 1) 1.0s infinite;
+}
+.pdf-underline-c {
+  transform-origin: left center;
+  animation: pdfUnderlineDraw 8s cubic-bezier(0.16, 1, 0.3, 1) 1.8s infinite;
+}
+
+.pdf-stamp-pop {
+  animation: pdfStampPop 8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Soft slow blinking highlight on interactive typewriter phrase */
+@keyframes phrasePulseSlow {
+  0%,
+  100% {
+    opacity: 0.84;
+    text-shadow: 0 0 10px rgba(108, 71, 255, 0.25);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 24px rgba(125, 211, 252, 0.65), 0 0 38px rgba(167, 139, 250, 0.55);
+  }
+}
+
+.anim-phrase-pulse {
+  animation: phrasePulseSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0.1;
+  }
+}
+
+.anim-caret {
+  animation: caretBlink 1s steps(1, end) infinite;
+}
+
+/* Opposing side-to-side optical laser scans emerging from BOTH side emitters EVERY 5 SECONDS */
+@keyframes scanFromLeft5s {
+  0% {
+    transform: translateX(-8%);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.96;
+  }
+  34% {
+    transform: translateX(620%);
+    opacity: 0.9;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(620%);
+    opacity: 0;
+  }
+}
+
+@keyframes scanFromRight5s {
+  0% {
+    transform: translateX(8%);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.96;
+  }
+  34% {
+    transform: translateX(-620%);
+    opacity: 0.9;
+  }
+  43% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-620%);
+    opacity: 0;
+  }
+}
+
+.anim-scan-from-left {
+  animation: scanFromLeft5s 5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.anim-scan-from-right {
+  animation: scanFromRight5s 5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+/* Wide soft feathered edge mask blending the violet molded scanner bay seamlessly into the PBR canvas */
+.scanner-integrated-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 45% 46% at 50% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.78) 64%,
+    rgba(0, 0, 0, 0.28) 81%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 45% 46% at 50% 50%,
+    #000 48%,
+    rgba(0, 0, 0, 0.78) 64%,
+    rgba(0, 0, 0, 0.28) 81%,
+    transparent 96%
+  );
+}
+
+/* Soft edge-only dissolve for aperture 01 video so the motion itself stays crisp and clearly legible */
+.video-edge-dissolve {
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 96% at 50% 48%,
+    #000 66%,
+    rgba(0, 0, 0, 0.72) 86%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 96% at 50% 48%,
+    #000 66%,
+    rgba(0, 0, 0, 0.72) 86%,
+    rgba(0, 0, 0, 0.24) 100%
+  );
+}
+
+/* Unified frosted violet glass panel shared by Verify & Login screens */
+.sec-glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 19, 54, 0.82) 0%,
+    rgba(16, 11, 34, 0.88) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(108, 71, 255, 0.12),
+    0 24px 60px rgba(4, 2, 14, 0.56);
+}
+
+.sec-glass-input {
+  background-color: rgba(12, 8, 26, 0.62);
+  border: 1px solid rgba(196, 181, 253, 0.18);
+  color: #f4f1ff;
+}
+
+.sec-glass-input::placeholder {
+  color: rgba(182, 172, 218, 0.58);
+}
+
+.sec-glass-input:focus {
+  border-color: rgba(129, 112, 255, 0.9);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbr-aurora-primary,
+  .pbr-aurora-secondary,
+  .pbr-sheen-sweep,
+  .anim-scan-sweep,
+  .anim-reel-pan-slow,
+  .anim-shimmer-line,
+  .anim-stamp-reveal,
+  .anim-cursor-drift,
+  .anim-progress-fill,
+  .anim-strike-draw,
+  .anim-approve-bar,
+  .anim-highlight-width,
+  .anim-node-pulse,
+  .anim-aperture-video,
+  .anim-aperture-b,
+  .anim-aperture-c,
+  .anim-aperture-d,
+  .logo-iridescent-layer,
+  .pdf-cycle-8s,
+  .pdf-scroll-8s,
+  .pdf-spotlight-8s,
+  .pdf-highlight-clause-a,
+  .pdf-highlight-clause-b,
+  .pdf-highlight-clause-c,
+  .pdf-underline-a,
+  .pdf-underline-b,
+  .pdf-underline-c,
+  .pdf-stamp-pop,
+  .anim-phrase-pulse,
+  .anim-caret,
+  .anim-scan-from-left,
+  .anim-scan-from-right {
+    animation: none !important;
+  }
+}

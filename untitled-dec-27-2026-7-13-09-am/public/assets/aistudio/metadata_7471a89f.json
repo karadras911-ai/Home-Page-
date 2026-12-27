@@ -1,0 +1,6 @@
+{
+  "name": "SECUDEX",
+  "description": "Платформа проверки договоров: ИИ-анализ, проверка юристом, контроль ИИ и итоговый отчёт с финансовой гарантией.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
